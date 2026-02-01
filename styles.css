@@ -4,18 +4,36 @@
 }
 
 body {
+    height: 100vh;
     margin: 0;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-around;
     align-items: center;
+}
+
+.button-container{
+    height: 10vh;
+    display: flex;
+    align-items: center;
+}
+
+#changeDim{
+    border: none;
+    background-color: rgb(60, 60, 60);
+    color: white;
+    height: 5vh;
+    width: 50vh;
+
+    font-size: large;
 }
 
 .root-container{
     flex: initial;
-    height: 100vh;
-    width: 100vh;
+    height: 90vh;
+    width: 90vh;
     background-color: black;
-    border: 2px white solid;
+    border: 2px gray solid;
 
     display: flex;
     flex-wrap: wrap;
@@ -24,4 +42,5 @@ body {
 .cell{
     width: 6.25%;
     border: 1px gray dotted;
+    background-color: transparent;
 }
