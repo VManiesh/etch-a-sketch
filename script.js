@@ -5,13 +5,18 @@ const columns = 16;
 let rootContainer = document.querySelector('#root-container');
 let btn = document.querySelector('#changeDim');
 
+let mouseDowned = false;
+let mouseBtn = -1;
+
 // -------------------------------------------------------------------
 // Functions
 
-function toggleCellColor(cell){
-    if(cell.style.backgroundColor == 'white'){
+function drawCellColor(cell){
+    if(mouseBtn === -1) return;
+
+    if(mouseBtn==2){
         cell.style.backgroundColor = 'transparent';
-    } else {
+    } else if(mouseBtn===0) {
         cell.style.backgroundColor = 'white';
     }
 }
@@ -19,14 +24,12 @@ function toggleCellColor(cell){
 function createListnerEventForEachCell(cell){
     cell.addEventListener('mouseenter', (e) => {
         e.target.style.border = '1px white solid';
+        drawCellColor(cell);
     });
 
     cell.addEventListener('mouseleave', (e) => {
         e.target.style.border = '1px gray dotted';
-    });
-
-    cell.addEventListener('mousedown', (e) => {
-        toggleCellColor(e.target);
+        drawCellColor(cell);
     });
 }
 
@@ -46,10 +49,27 @@ function removeGrid(){
     rootContainer.textContent = '';
 }
 
+function mouseStateControl(){
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    document.addEventListener('mousedown', (e) => {
+        mouseDowned = true;
+        mouseBtn = e.button;
+    });
+
+    document.addEventListener('mouseup', (e) => {
+        mouseDowned = false;
+        mouseBtn = -1;
+    });
+}
+
 // -------------------------------------------------------------------
 // Main stuff
 
 makeGrid();
+mouseStateControl();
 
 btn.addEventListener('click', (e) => {
     let n = prompt("What should be then new dimensions?");
